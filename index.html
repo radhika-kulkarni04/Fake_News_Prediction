@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Fake News Detection AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="main-container">
+
+    <div class="card">
+        <h1>🧠 Fake News Detection AI</h1>
+        <p class="subtitle">Analyze news authenticity using Machine Learning</p>
+
+        <form action="/predict" method="POST">
+
+            <div class="input-group">
+                <label>News Title</label>
+                <input type="text" name="title" id="title" placeholder="Enter news headline..." required>
+            </div>
+
+            <div class="input-group">
+                <label>News Content</label>
+                <textarea name="text" id="text" placeholder="Paste full news content..." required></textarea>
+            </div>
+
+            <div class="btn-group">
+                <button type="button" onclick="startVoice()">🎤 Speak</button>
+                <button type="submit">🚀 Predict</button>
+            </div>
+
+        </form>
+
+        {% if prediction %}
+            <div class="result">
+                {{ prediction }}
+            </div>
+        {% endif %}
+    </div>
+
+</div>
+
+<script>
+function startVoice() {
+    const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+    recognition.lang = 'en-US';
+
+    recognition.onresult = function(event) {
+        document.getElementById('text').value = event.results[0][0].transcript;
+    }
+
+    recognition.start();
+}
+</script>
+
+</body>
+</html>
